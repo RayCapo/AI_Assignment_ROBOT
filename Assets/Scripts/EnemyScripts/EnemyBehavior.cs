@@ -104,13 +104,25 @@ public class EnemyBehavior : MonoBehaviour
         // Add the starting position to the queue
         queue.Enqueue(start);
 
+        
+        // HashSet is a collection that contains no duplicate elements and allows for fast lookups
+        HashSet<Vector2Int> visited = new HashSet<Vector2Int>(); 
+
         Vector2Int currentNode = queue.Dequeue(); // Set the current position to the position dequeued from the queue
 
         foreach (Vector2Int neighbour in controller.GetNeighbors(currentNode))
         {
-            queue.Enqueue(neighbour); // Add the neighbour to the queue
+            if(!visited.Contains(neighbour))
+            {
+                visited.Add(neighbour);
+                queue.Enqueue(neighbour); // Add the neighbour to the queue
+            }
         }
+        // While the queue is not empty, continue exploring the positions
+        while (queue.Count > 0)
+        {
 
+        }
         Debug.Log(queue.Count);
         return path;
     }
