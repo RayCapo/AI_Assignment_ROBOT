@@ -92,7 +92,8 @@ public class EnemyBehavior : MonoBehaviour
 
     public List<Vector2Int> GetPath(Vector3 thaGoal)
     {
-        List<Vector2Int> path = new List<Vector2Int>(); //create a list of vector2int to hold the path
+        //create a list of vector2int to hold the path
+        List<Vector2Int> path = new List<Vector2Int>(); 
 
         // Get the current position of the enemy in grid space
         Vector2Int start = controller.GetPosition(transform.position);
@@ -106,22 +107,26 @@ public class EnemyBehavior : MonoBehaviour
 
         
         // HashSet is a collection that contains no duplicate elements and allows for fast lookups
-        HashSet<Vector2Int> visited = new HashSet<Vector2Int>(); 
+        HashSet<Vector2Int> visited = new HashSet<Vector2Int>();
 
-        Vector2Int currentNode = queue.Dequeue(); // Set the current position to the position dequeued from the queue
+        // Set the current position to the position dequeued from the queue
+        Vector2Int currentNode = queue.Dequeue();
 
-        foreach (Vector2Int neighbour in controller.GetNeighbors(currentNode))
-        {
-            if(!visited.Contains(neighbour))
-            {
-                visited.Add(neighbour);
-                queue.Enqueue(neighbour); // Add the neighbour to the queue
-            }
-        }
         // While the queue is not empty, continue exploring the positions
         while (queue.Count > 0)
         {
 
+
+            // We go through every neighbor of the current node
+            // and add it to the queue if it hasn't been visited yet
+            foreach (Vector2Int neighbour in controller.GetNeighbors(currentNode))
+            {
+                if(!visited.Contains(neighbour))
+                {
+                    visited.Add(neighbour);
+                    queue.Enqueue(neighbour); // Add the neighbour to the queue
+                }
+            }
         }
         Debug.Log(queue.Count);
         return path;
