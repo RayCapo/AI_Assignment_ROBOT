@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using Unity.Jobs;
 using UnityEngine;
 
 [RequireComponent(typeof(EnemyController))]
@@ -108,6 +109,9 @@ public class EnemyBehavior : MonoBehaviour
         
         // HashSet is a collection that contains no duplicate elements and allows for fast lookups
         HashSet<Vector2Int> visited = new HashSet<Vector2Int>();
+        visited.Add(start); // Add the starting position to the visited set
+
+        Dictionary<Vector2Int, Vector2Int> cameFrom = new Dictionary<Vector2Int, Vector2Int>();
 
 
         // While the queue is not empty, continue exploring the positions
@@ -117,17 +121,33 @@ public class EnemyBehavior : MonoBehaviour
             // Set the current position to the position dequeued from the queue
             Vector2Int currentNode = queue.Dequeue();
 
+            if (currentNode == goal) break; // If the current position is the goal, exit the loop
+
             // We go through every neighbor of the current node
             // and add it to the queue if it hasn't been visited yet
             foreach (Vector2Int neighbour in controller.GetNeighbors(currentNode))
             {
                 if(!visited.Contains(neighbour))
                 {
+                    cameFrom[neighbour] = currentNode; // Keep track of where we came from
                     visited.Add(neighbour);
                     queue.Enqueue(neighbour); // Add the neighbour to the queue
                 }
             }
         }
+
+        if (!visited.Contains(goal)) return path;
+        
+        // Reconstruct the path from the goal to the start
+        Vector2Int current = goal;
+
+        while (current != start)
+        {
+            path.Add(current);
+            current = cameFrom[current];
+        }
+        path.Reverse();
+
         Debug.Log(queue.Count);
         return path;
     }
