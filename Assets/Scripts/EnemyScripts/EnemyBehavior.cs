@@ -60,7 +60,7 @@ public class EnemyBehavior : MonoBehaviour
         // Maybe update your statemachine here? ;)
         if (controller.moveBuffer.Count == 0)
         {
-            controller.SetMoveBuffer(GetPath(new Vector3(14, 0, -14)));
+            controller.SetMoveBuffer(GetPath(new Vector3(1, 0, -1)));
         }
 
 
